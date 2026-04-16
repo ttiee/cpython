@@ -1957,7 +1957,7 @@ Subclass ``QueueListener``
     class NNGSocketListener(logging.handlers.QueueListener):
 
         def __init__(self, uri, /, *handlers, **kwargs):
-            # Have a timeout for interruptability, and open a
+            # Have a timeout for interruptibility, and open a
             # subscriber socket
             socket = pynng.Sub0(listen=uri, recv_timeout=500)
             # The b'' subscription matches all topics
@@ -3177,7 +3177,7 @@ Sending logging messages to email, with buffering
 
 To illustrate how you can send log messages via email, so that a set number of
 messages are sent per email, you can subclass
-:class:`~logging.handlers.BufferingHandler`. In the following  example, which you can
+:class:`~logging.handlers.BufferingHandler`. In the following example, which you can
 adapt to suit your specific needs, a simple test harness is provided which allows you
 to run the script with command line arguments specifying what you typically need to
 send things via SMTP. (Run the downloaded script with the ``-h`` argument to see the
